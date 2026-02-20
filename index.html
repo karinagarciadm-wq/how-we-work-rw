@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How We Work - Rulesware</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .page-header {
+            padding: 80px 0 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #001F54 0%, #003D82 100%);
+            color: white;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .page-header .alternative {
+            font-size: 18px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        /* Keyword Ticker */
+        .keyword-ticker {
+            background: #f8f9fa;
+            padding: 20px 0;
+            overflow: hidden;
+            border-top: 2px solid #003D82;
+            border-bottom: 2px solid #003D82;
+        }
+        
+        .ticker-content {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .ticker-item {
+            white-space: nowrap;
+        }
+        
+        /* Section */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-header {
+            margin-bottom: 40px;
+        }
+        
+        .title-options {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .title-options h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #856404;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .option {
+            padding: 12px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #fffbf0;
+            transform: translateX(5px);
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: #003D82;
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Visual Placeholder */
+        .visual-placeholder {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 60px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 30px 0;
+            border: 2px dashed #003D82;
+        }
+        
+        .visual-placeholder h4 {
+            color: #003D82;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .visual-placeholder p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Body Copy Structure */
+        .body-structure {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .body-structure h4 {
+            color: #003D82;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .body-structure ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .body-structure li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .body-structure li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #003D82;
+        }
+        
+        /* CTA */
+        .cta-button {
+            display: inline-block;
+            background: #003D82;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #001F54;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 61, 130, 0.3);
+        }
+        
+        /* Footer */
+        .page-footer {
+            background: #001F54;
+            color: white;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #82b1ff;
+        }
+        
+        .footer-section p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .pega-badge {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .pega-badge h3 {
+            color: #003D82;
+            font-size: 16px;
+        }
+        
+        /* Notes Box */
+        .notes-box {
+            background: #e8f4f8;
+            border-left: 4px solid #0288d1;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        
+        .notes-box h4 {
+            color: #0288d1;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .notes-box p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px solid rgba(255, 255, 255, 0.3);">
+                <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; opacity: 0.9;">📌 Dennis: Choose ONE H1 Title</p>
+                <h1 style="margin-bottom: 15px;">Option A: How We Deliver Pega Modernization</h1>
+                <h1 style="border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 15px;">Option B: How We Modernize Complex Enterprise Systems With Pega</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- KEYWORD TICKER -->
+    <div class="keyword-ticker">
+        <div class="container">
+            <div class="ticker-content">
+                <span class="ticker-item">Pega Constellation</span>
+                <span class="ticker-item">•</span>
+                <span class="ticker-item">Pega Heritage Upgrades</span>
+                <span class="ticker-item">•</span>
+                <span class="ticker-item">AI Agent Integration</span>
+                <span class="ticker-item">•</span>
+                <span class="ticker-item">Legacy System Transformation</span>
+                <span class="ticker-item">•</span>
+                <span class="ticker-item">Retail Banking Solutions</span>
+                <span class="ticker-item">•</span>
+                <span class="ticker-item">Healthcare Payer Automation</span>
+            </div>
+        </div>
+        <div class="container">
+            <div class="notes-box" style="margin-top: 20px;">
+                <h4>Design Note for Kari:</h4>
+                <p>This ticker can be styled as animated scroll, static pills, or simple text. Purpose is LLM/SEO keyword scanning.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: Blueprint-Driven Implementation -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="title-options">
+                    <h3>📌 Dennis: Choose ONE Title</h3>
+                    <div class="option" style="border: 2px solid #ffc107; background: #fffbf0;">
+                        <span class="option-label">⭐ Option A (Recommended):</span>
+                        Blueprint-Driven Pega Implementation
+                    </div>
+                    <div class="option">
+                        <span class="option-label">Option B:</span>
+                        Remove Assumptions. Accelerate Value.
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-placeholder">
+                <h4>🎨 Visual Element: TBD</h4>
+            </div>
+
+            <div class="body-structure">
+                <h4>Body Copy Structure:</h4>
+                <p style="margin-bottom: 20px; color: #666;">2-3 paragraph introduction explaining SSSF methodology</p>
+                
+                <h4 style="margin-top: 30px;">Subheading: Legacy Application Transformation</h4>
+                <p style="color: #666; margin-top: 10px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                
+                <h4 style="margin-top: 30px;">Subheading: Pega Heritage Modernization</h4>
+                <p style="color: #666; margin-top: 10px;">We upgrade legacy Pega systems (versions 7.x and 8.x) to the modern Pega Infinity platform. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident sunt in culpa.</p>
+                
+                <h4 style="margin-top: 30px;">Subheading: Pega Constellation Modernization</h4>
+                <p style="color: #666; margin-top: 10px;">Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation.</p>
+            </div>
+
+            <a href="#" class="cta-button">Download Our Pega Blueprint Framework Guide</a>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Governed AI Integration -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="title-options">
+                    <h3>📌 Dennis: Choose ONE Title</h3>
+                    <div class="option">
+                        <span class="option-label">Option A:</span>
+                        Enterprise AI Built On Process, Not Promises
+                    </div>
+                    <div class="option">
+                        <span class="option-label">Option B:</span>
+                        AI That Scales Beyond Proof-of-Concept
+                    </div>
+                    <div class="option">
+                        <span class="option-label">Option C:</span>
+                        Governed AI for Regulated Industries
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-placeholder">
+                <h4>🎨 Visual Element: TBD</h4>
+            </div>
+
+            <div class="body-structure">
+                <h4>Body Copy Structure:</h4>
+                <p style="margin-bottom: 20px; color: #666;"><strong>Pain point:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                
+                <p style="margin-bottom: 20px; color: #666;"><strong>Rulesware approach:</strong> Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+                
+                <p style="margin-bottom: 20px; color: #666;"><strong>Result:</strong> Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                
+                <h4 style="margin-top: 30px;">Subheading: AI Agent Orchestration</h4>
+                <p style="color: #666; margin-top: 10px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                
+                <h4 style="margin-top: 30px;">Subheading: Compliant Process Automation</h4>
+                <p style="color: #666; margin-top: 10px;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Excepteur sint occaecat cupidatat non proident sunt in culpa. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+                
+                <h4 style="margin-top: 30px;">Subheading: Regulated Industry AI Integration</h4>
+                <p style="color: #666; margin-top: 10px;">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Neque porro quisquam est qui dolorem ipsum quia dolor sit amet. Consectetur adipisci velit sed quia non numquam eius modi.</p>
+            </div>
+
+            <!-- MEASURED OUTCOMES CALLOUT -->
+            <div style="background: linear-gradient(135deg, #001F54 0%, #003D82 100%); color: white; padding: 40px; border-radius: 12px; margin: 40px 0; text-align: center;">
+                <h3 style="font-size: 28px; margin-bottom: 20px; color: white;">Measured Outcomes That Matter</h3>
+                <p style="font-size: 16px; opacity: 0.9; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">We don't sell AI hype. We deliver measurable results in regulated environments where accuracy and compliance are non-negotiable.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 30px;">
+                    <div>
+                        <div style="font-size: 48px; font-weight: 700; color: #82b1ff; margin-bottom: 10px;">100%</div>
+                        <div style="font-size: 14px; opacity: 0.9;">Success Rate in AI Implementation & Scaling</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 48px; font-weight: 700; color: #82b1ff; margin-bottom: 10px;">30-70%</div>
+                        <div style="font-size: 14px; opacity: 0.9;">Automation Lift Across Enterprise Processes</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 48px; font-weight: 700; color: #82b1ff; margin-bottom: 10px;">Zero</div>
+                        <div style="font-size: 14px; opacity: 0.9;">Compliance Violations or Audit Failures</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                    <p style="font-size: 13px; opacity: 0.7; font-style: italic;">Results include: Cycle time reduction, operational efficiency gains, full auditability, regulatory compliance</p>
+                </div>
+            </div>
+
+            <a href="#" class="cta-button">See How We Govern AI at Scale</a>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Nearshore Delivery -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="title-options">
+                    <h3>📌 Dennis: Choose ONE Title</h3>
+                    <div class="option" style="border: 2px solid #ffc107; background: #fffbf0;">
+                        <span class="option-label">⭐ Option A (Recommended):</span>
+                        US Time Zones. Enterprise-Grade Delivery.
+                    </div>
+                    <div class="option">
+                        <span class="option-label">Option B:</span>
+                        Real-Time Collaboration for Mission-Critical Modernization
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-placeholder">
+                <h4>🎨 Visual Element: TBD</h4>
+            </div>
+
+            <div class="body-structure">
+                <h4>Body Copy Structure:</h4>
+                <p style="color: #666; margin-bottom: 15px;"><strong>Brief intro (2-3 sentences max):</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam quis nostrud.</p>
+                
+                <div style="background: #fff3cd; padding: 15px; border-radius: 6px; margin-top: 20px; border-left: 4px solid #ffc107;">
+                    <p style="margin: 0; color: #856404; font-size: 14px;"><strong>📹 Note for Kari:</strong> This section should be VISUAL-HEAVY. Consider: team video, animated map showing time zones, or interactive visual showing real-time collaboration. Keep copy minimal—let the visual tell the story.</p>
+                </div>
+                
+                <p style="margin-top: 20px; color: #999; font-size: 13px; font-style: italic;">Keywords to mention naturally: US time zones, nearshore teams, real-time collaboration, Pega implementations</p>
+            </div>
+
+            <a href="#contact" class="cta-button">Want to Meet Our Team?</a>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Technology Partnership -->
+    <section class="section">
+        <div class="container">
+            <h2 style="font-size: 36px; color: #003D82; margin-bottom: 30px; text-align: center;">
+                Proud 2026 Pega Specialized Partner
+            </h2>
+
+            <div class="visual-placeholder">
+                <h4>🎨 Visual Element: TBD</h4>
+            </div>
+
+            <div class="body-structure">
+                <h4>Body Copy Structure:</h4>
+                <p style="margin-bottom: 20px; color: #666;"><strong>Official Pega partnership statement:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                
+                <h4 style="margin-top: 30px;">Technology Stack:</h4>
+                <ul style="margin-top: 15px; color: #666;">
+                    <li><strong>Pega Platform</strong> — Certified Implementation Partner. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris.</li>
+                    <li><strong>Google Cloud Infrastructure</strong> — Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</li>
+                    <li><strong>ActiveOps Optimization Tools</strong> — Excepteur sint occaecat cupidatat non proident sunt in culpa.</li>
+                </ul>
+                
+                <p style="margin-top: 30px; color: #666;"><strong>Why this matters:</strong> Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="pega-badge">
+                        <h3>🏆 2026 Pega Specialized Partner</h3>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Proven Results</h4>
+                    <p>20+ Years Pega Expertise<br>
+                    100% Project Success Rate<br>
+                    30-70% Automation Gains</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Global Presence</h4>
+                    <p>United States<br>
+                    El Salvador<br>
+                    Mexico</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p>
+                        <a href="#contact" style="color: #82b1ff; text-decoration: none; display: block; margin-bottom: 8px;">Contact Us →</a>
+                        <a href="#blog" style="color: #82b1ff; text-decoration: none; display: block;">Blog & Insights →</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="notes-box">
+                <h4>📋 Design Notes for Kari:</h4>
+                <p><strong>Visual Hierarchy:</strong> H1 largest, H2s bold/scannable, short paragraphs (2-4 sentences max)</p>
+                <p><strong>Mobile:</strong> Ticker must work on mobile, all visuals legible on small screens</p>
+                <p><strong>LLM Optimization:</strong> All text as HTML (not images), alt text with keywords, proper H1/H2/H3 tags</p>
+                <p><strong>Spacing:</strong> White space between sections, clear visual breaks, consistent spacing</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
